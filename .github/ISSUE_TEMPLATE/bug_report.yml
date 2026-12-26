@@ -1,0 +1,40 @@
+name: Bug report / 缺陷反馈
+description: Report unexpected behavior in XRec. / 反馈 XRec 的异常行为。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem in English or Chinese. A short set of steps is enough. XRec does not accept external code contributions or pull requests.
+
+        **Issues are public.** For security concerns, follow `SECURITY.md` and keep details private. Use sample data and remove personal paths, device IDs, secrets, private messages and sensitive images or audio before posting. See `PRIVACY.md`.
+
+        中英文均可。直接说明问题和复现步骤即可。XRec 不接受外部代码贡献或拉取请求。
+
+        **Issue 会公开显示。** 安全问题请按 `SECURITY.md` 私下反馈。请用虚构数据举例，发布前移除个人路径、设备编号、密钥、私信以及敏感画面和声音。详见 `PRIVACY.md`。
+  - type: input
+    id: environment
+    attributes:
+      label: Windows and XRec versions / 系统和程序版本
+      description: Include your Windows version and, if known, the XRec version from About XRec in the tray menu or the commit you built. / 请写明 Windows 版本，尽量提供托盘菜单「关于 XRec」里显示的版本号或自行构建的提交号。
+      placeholder: Windows 11 24H2, XRec built from source / 自行编译
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      description: Which buttons or shortcuts did you use? How often does this happen? / 依次操作了哪些按钮或快捷键？出现频率如何？
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results / 预期和实际结果
+      description: What did you expect, and what happened instead? Include any relevant error text after redacting private details. / 预期看到什么？实际发生了什么？如有相关报错，请脱敏后摘录。
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Relevant settings / 相关设置
+      description: For display issues, include monitor count and scaling. For recordings, include output format, frame rate and audio source. / 显示问题可补充屏幕数量和缩放比例。录制问题可补充输出格式、帧率和音源。

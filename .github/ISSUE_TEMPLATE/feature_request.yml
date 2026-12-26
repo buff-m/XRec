@@ -1,0 +1,32 @@
+name: Feature request / 功能建议
+description: Suggest a feature or translation, or share your experience. / 提出功能或翻译建议，分享使用体验。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe what you need in English or Chinese. For translations, include the interface language, where you saw the text and your suggested wording. XRec does not accept external code contributions or pull requests.
+
+        **Issues are public.** For security concerns, follow `SECURITY.md` and keep details private. Use sample data and remove personal paths, device IDs, secrets, private messages and sensitive images or audio before posting. See `PRIVACY.md`.
+
+        中英文均可。直接说明需求即可。建议修改译文时，请写明界面语言、出现位置和建议译法。XRec 不接受外部代码贡献或拉取请求。
+
+        **Issue 会公开显示。** 安全问题请按 `SECURITY.md` 私下反馈。请用虚构数据举例，发布前移除个人路径、设备编号、密钥、私信以及敏感画面和声音。详见 `PRIVACY.md`。
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do? / 你想完成什么任务？
+      description: Describe your task and what worked well or got in the way. For translations, include the current wording. / 请描述使用场景和顺手或不便的地方。反馈翻译时请附上当前文字。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome / 期望效果
+      description: What would you like to change or keep? For translations, suggest new wording here. / 你希望改进或保留什么？翻译建议可在这里写出新译法。
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current workaround / 现有替代办法
+      description: How do you handle this today, if at all? / 你目前如何处理这个问题？

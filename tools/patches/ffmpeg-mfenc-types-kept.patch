@@ -1,0 +1,93 @@
+diff --git a/libavcodec/mfenc.c b/libavcodec/mfenc.c
+--- a/libavcodec/mfenc.c
++++ b/libavcodec/mfenc.c
+@@ -35,6 +35,14 @@
+ #include "internal.h"
+ #include "compat/w32dlfcn.h"
+ 
++// Media types the MFT handed out while the types were negotiated. The Intel Quick Sync H.264
++// encoder (mfx_mft_h264ve_64.dll) goes on reading them after it has handed them out -- the next
++// GetOutputAvailableType call reads the type the previous one returned -- without keeping
++// references of its own. A type that is released as soon as it has been looked at therefore leaves
++// a dangling pointer behind, and whichever thread reuses that block first turns it into memory
++// corruption. They are kept here instead until the MFT itself has been released (see mf_close).
++#define MF_KEPT_TYPES 32
++
+ typedef struct MFContext {
+     AVClass *av_class;
+     HMODULE library;
+@@ -53,6 +61,8 @@
+     int async_need_input, async_have_output, async_marker;
+     int64_t reorder_delay;
+     ICodecAPI *codec_api;
++    IMFMediaType *kept_types[MF_KEPT_TYPES];
++    int kept_count;
+     // set by AVOption
+     int opt_enc_rc;
+     int opt_enc_quality;
+@@ -60,6 +70,20 @@
+     int opt_enc_hw;
+ } MFContext;
+ 
++// Keep a media type until the MFT has been released instead of releasing it now (see
++// MFContext.kept_types). Once the table is full the type is released as it always was.
++static void mf_keep_type(AVCodecContext *avctx, IMFMediaType *type)
++{
++    MFContext *c = avctx->priv_data;
++
++    if (!type)
++        return;
++    if (c->kept_count < FF_ARRAY_ELEMS(c->kept_types))
++        c->kept_types[c->kept_count++] = type;
++    else
++        IMFMediaType_Release(type);
++}
++
+ static int mf_choose_output_type(AVCodecContext *avctx);
+ static int mf_setup_context(AVCodecContext *avctx);
+ 
+@@ -801,7 +825,8 @@
+             IMFMediaType_AddRef(out_type);
+         }
+ 
+-        IMFMediaType_Release(type);
++        // kept until the encoder is closed, see mf_keep_type
++        mf_keep_type(avctx, type);
+     }
+ 
+     if (out_type) {
+@@ -890,7 +915,8 @@
+             IMFMediaType_AddRef(in_type);
+         }
+ 
+-        IMFMediaType_Release(type);
++        // kept until the encoder is closed, see mf_keep_type
++        mf_keep_type(avctx, type);
+     }
+ 
+     if (in_type) {
+@@ -1227,11 +1253,22 @@
+ #if !HAVE_UWP
+     if (c->library)
+         ff_free_mf(&c->functions, &c->mft);
++#else
++    ff_free_mf(&c->functions, &c->mft);
++#endif
+ 
++    // The kept media types (see mf_keep_type) go last, once the MFT itself has been released: the MFT
++    // may still be reading them until then. Before dlclose, because some of them are implemented by the
++    // MFT's own library. IMFMediaType_Release is a macro that evaluates its argument twice, so the
++    // index is decremented on a line of its own.
++    while (c->kept_count > 0) {
++        IMFMediaType *type = c->kept_types[--c->kept_count];
++        IMFMediaType_Release(type);
++    }
++
++#if !HAVE_UWP
+     dlclose(c->library);
+     c->library = NULL;
+-#else
+-    ff_free_mf(&c->functions, &c->mft);
+ #endif
+ 
+     av_frame_free(&c->frame);

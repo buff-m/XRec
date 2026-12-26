@@ -1,0 +1,67 @@
+#include <windows.h>
+#pragma code_page(65001)
+#include "XRec-version.h"
+
+1 VERSIONINFO
+FILEVERSION XREC_VERSION_PARTS
+PRODUCTVERSION XREC_VERSION_PARTS
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+#ifdef _DEBUG
+FILEFLAGS VS_FF_DEBUG
+#else
+FILEFLAGS 0
+#endif
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", XREC_AUTHOR
+            VALUE "FileDescription", "XRec Screen Recorder"
+            VALUE "FileVersion", XREC_FILE_VERSION
+            VALUE "InternalName", "XRec"
+            VALUE "LegalCopyright", XREC_COPYRIGHT
+            VALUE "OriginalFilename", "XRec.exe"
+            VALUE "ProductName", "XRec"
+            VALUE "ProductVersion", XREC_VERSION_TEXT
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
+
+1 ICON "app.ico"
+
+ABOUT DIALOGEX 0, 0, 253, 135
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+FONT 9, "Segoe UI"
+BEGIN
+    ICON 1, -1, 12, 12, 26, 26, SS_REALSIZECONTROL
+    LTEXT XREC_TITLE_TEXT, 101, 48, 10, 193, 15
+    LTEXT "", 102, 48, 27, 193, 24, SS_NOPREFIX
+    LTEXT "XRec", -1, 12, 57, 36, 10
+    LTEXT "Apache License 2.0 + Commons Clause 1.0", -1, 48, 57, 193, 10
+    LTEXT "FFmpeg", -1, 12, 71, 36, 10
+    LTEXT "GNU LGPL 2.1+", -1, 48, 71, 193, 10
+    LTEXT XREC_COPYRIGHT, -1, 12, 88, 229, 12
+    CONTROL "", -1, "Static", SS_ETCHEDHORZ, 0, 104, 253, 1
+    PUSHBUTTON "", 103, 12, 111, 82, 16
+    DEFPUSHBUTTON "", IDOK, 183, 111, 58, 16
+END
+
+LICENSES RCDATA "XRec-licenses.txt"
+LICENSE_ZH RCDATA "../LICENSE.zh-CN.md"
+THIRD_PARTY_NOTICES RCDATA "../THIRD_PARTY_NOTICES.md"
+
+LICENSES DIALOGEX 0, 0, 370, 238
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+FONT 10, "Segoe UI"
+BEGIN
+    EDITTEXT 101, 8, 8, 354, 204, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON "", IDOK, 294, 218, 68, 14
+END

@@ -1,0 +1,33 @@
+diff --git a/libavcodec/mfenc.c b/libavcodec/mfenc.c
+--- a/libavcodec/mfenc.c
++++ b/libavcodec/mfenc.c
+@@ -24,6 +24,9 @@
+ 
+ #include "encode.h"
+ #include "mf_utils.h"
++// IMFShutdown. mfidl.h also defines some 340 GUIDs in this object file
++// (EXTERN_GUID); nothing here refers to them, the linker drops them.
++#include <mfidl.h>
+ #include "libavutil/imgutils.h"
+ #include "libavutil/mem.h"
+ #include "libavutil/opt.h"
+@@ -1202,6 +1205,19 @@
+ {
+     MFContext *c = avctx->priv_data;
+ 
++    // A hardware MFT keeps its worker threads and video surfaces alive until
++    // it is shut down; a plain Release leaks them (Intel's H.264 encoder:
++    // 4 threads and about 60 MB per encoder instance). IMFShutdown is
++    // optional, so ask for it.
++    if (c->mft) {
++        IMFShutdown *shutdown = NULL;
++        if (SUCCEEDED(IMFTransform_QueryInterface(c->mft, &IID_IMFShutdown,
++                                                  (void **)&shutdown))) {
++            IMFShutdown_Shutdown(shutdown);
++            IMFShutdown_Release(shutdown);
++        }
++    }
++
+     if (c->codec_api)
+         ICodecAPI_Release(c->codec_api);
+ 

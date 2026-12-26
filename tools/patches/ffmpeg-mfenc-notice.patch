@@ -1,0 +1,14 @@
+diff --git a/libavcodec/mfenc.c b/libavcodec/mfenc.c
+--- a/libavcodec/mfenc.c
++++ b/libavcodec/mfenc.c
+@@ -1,5 +1,10 @@
+ /*
+  * This file is part of FFmpeg.
+  *
++ * Modified by the XRec contributors (LGPL-2.1-or-later):
++ * 2026-11-28: Shut down the hardware MFT before releasing it.
++ * 2026-12-01: Keep negotiated media types alive until MFT release.
++ * 2026-12-26: Add this modification notice.
++ *
+  * FFmpeg is free software; you can redistribute it and/or
+  * modify it under the terms of the GNU Lesser General Public

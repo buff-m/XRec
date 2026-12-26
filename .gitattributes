@@ -1,0 +1,8 @@
+# 文本文件按平台处理换行符。例外：
+# shell 脚本必须保持 LF，否则在 Git Bash 里跑不起来
+*.sh text eol=lf
+# 批处理用 Windows 的换行符
+*.bat text eol=crlf
+# 给 ffmpeg 的补丁必须保持 LF：补丁里的上下文和 ffmpeg 仓库里的源码（LF）逐字节对应，
+# 补丁文件自己被换成 CRLF 就对不上了
+*.patch text eol=lf
