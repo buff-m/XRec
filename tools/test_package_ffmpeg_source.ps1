@@ -32,7 +32,7 @@ function Assert-RejectedPackage([string]$message) {
 }
 
 $file = & $package
-if ([IO.Path]::GetFileName($file) -ne 'FFmpeg-v7.1.5-source.zip') { throw 'Unexpected archive name' }
+if ([IO.Path]::GetFileName($file) -ne 'FFmpeg-v7.1.6-source.zip') { throw 'Unexpected archive name' }
 $zip = [IO.Compression.ZipFile]::OpenRead($file)
 try {
     $names = $zip.Entries.FullName
@@ -55,7 +55,7 @@ try {
     try { $manifest = $reader.ReadToEnd() } finally { $reader.Dispose() }
     if ($manifest -notmatch '(?m)^relink-tools-license=LGPL-2\.1-or-later\r?$' -or
         $manifest -match 'Commons Clause') { throw 'Wrong license for FFmpeg patches and build scripts' }
-    if ($manifest -match '[A-Za-z]:[\\/]' -or $manifest -notmatch '3a0867c2bfda4a4d4309ca1a8cbdc6175e67f587' -or
+    if ($manifest -match '[A-Za-z]:[\\/]' -or $manifest -notmatch 'bfc1195a2bc9b3d88cd4d1fddfb23193a6ef08ee' -or
         $manifest -notmatch (Get-FileHash -LiteralPath "$source/libavcodec/mfenc.c").Hash) {
         throw 'Wrong manifest'
     }

@@ -3,9 +3,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
-TAG="n7.1.5"
-# 官方 GitHub 上 refs/tags/n7.1.5 的对象哈希（附注标签）
-EXPECTED_TAG="eefb3654c445a9004712036be4ffb01a68b2c3e1"
+TAG="n7.1.6"
+# 官方 GitHub 上 refs/tags/n7.1.6 的对象哈希（附注标签）
+EXPECTED_TAG="3aca19f68901ce45217c7d25a7950f0be0fd6888"
 DEST="$ROOT/build/ffmpeg-src"
 
 fail() {

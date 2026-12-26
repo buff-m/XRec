@@ -11,7 +11,7 @@ cat > "$work/bin/git" <<'FAKE_GIT'
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ $1 == clone ]]; then
-    [[ $2 == --depth && $3 == 1 && $4 == --branch && $5 == n7.1.5 ]] || exit 2
+    [[ $2 == --depth && $3 == 1 && $4 == --branch && $5 == n7.1.6 ]] || exit 2
     case "$6" in
         https://github.com/FFmpeg/FFmpeg.git) source=github ;;
         https://gitee.com/mirrors/FFmpeg.git) source=gitee ;;
@@ -37,12 +37,12 @@ if [[ $MODE == normal && ( -v GIT_HTTP_LOW_SPEED_LIMIT || -v GIT_HTTP_LOW_SPEED_
     exit 2
 fi
 case "${!#}" in
-    refs/tags/n7.1.5|refs/tags/n7.1.5^'{tag}')
+    refs/tags/n7.1.6|refs/tags/n7.1.6^'{tag}')
         if [[ $MODE == missing-tag ]]; then exit 1; fi
-        if [[ $MODE == bad-tag ]]; then echo wrong; else echo eefb3654c445a9004712036be4ffb01a68b2c3e1; fi ;;
-    refs/tags/n7.1.5^'{commit}'|refs/tags/n7.1.5^'{}') echo 3a0867c2bfda4a4d4309ca1a8cbdc6175e67f587 ;;
+        if [[ $MODE == bad-tag ]]; then echo wrong; else echo 3aca19f68901ce45217c7d25a7950f0be0fd6888; fi ;;
+    refs/tags/n7.1.6^'{commit}'|refs/tags/n7.1.6^'{}') echo bfc1195a2bc9b3d88cd4d1fddfb23193a6ef08ee ;;
     HEAD|HEAD^'{commit}')
-        if [[ $MODE == bad-head ]]; then echo wrong; else echo 3a0867c2bfda4a4d4309ca1a8cbdc6175e67f587; fi ;;
+        if [[ $MODE == bad-head ]]; then echo wrong; else echo bfc1195a2bc9b3d88cd4d1fddfb23193a6ef08ee; fi ;;
     *) exit 2 ;;
 esac
 FAKE_GIT

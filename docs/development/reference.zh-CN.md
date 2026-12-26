@@ -135,11 +135,11 @@ GIF 的 `ticks` 记录节拍数，`frames` 记录帧数。MP4 自测走正常的
 
 ## 体积构成
 
-本次 Windows x64 Release 构建采用 `/MD`，`build\out\Release\XRec.exe` 实测 **2,544,640 字节**（约 2.43 MiB）。上限为 3,145,728 字节，余量 601,088 字节。不同工具链或不同构建选项可能改变结果。
+本次 Windows x64 Release 构建采用 `/MD`，`build\out\Release\XRec.exe` 实测 **2,551,296 字节**（约 2.43 MiB）。上限为 3,145,728 字节，余量 594,432 字节。不同工具链或不同构建选项可能改变结果。
 
 | 归属 | 代码 | 数据 | 小计 |
 |---|---:|---:|---:|
-| FFmpeg（libavcodec / libavutil / libavfilter / libavformat） | 1,256 KiB | 378 KiB | 1,634 KiB |
+| FFmpeg（libavcodec / libavutil / libavfilter / libavformat） | 1,261 KiB | 378 KiB | 1,639 KiB |
 | 程序自身（含多语言的词表和查表代码） | 317 KiB | 247 KiB | 564 KiB |
 | C 运行库（启动代码和静态链入的基础函数） | 10 KiB | 39 KiB | 49 KiB |
 | 图标资源（`res\app.ico`，五档 16 / 24 / 32 / 48 / 256） | — | 24 KiB | 24 KiB |

@@ -5,8 +5,8 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $root = Split-Path -Parent $PSScriptRoot
 $source = Join-Path $root 'build/ffmpeg-src'
 $mfenc = 'libavcodec/mfenc.c'
-$tag = 'n7.1.5'
-$commit = '3a0867c2bfda4a4d4309ca1a8cbdc6175e67f587'
+$tag = 'n7.1.6'
+$commit = 'bfc1195a2bc9b3d88cd4d1fddfb23193a6ef08ee'
 
 function Invoke-SourceGit {
     $result = git --no-replace-objects -C $source @args

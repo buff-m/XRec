@@ -6,9 +6,9 @@ XRec uses FFmpeg under the GNU LGPL v2.1 or later. Download the corresponding so
 
 FFmpeg — Copyright (c) 2000–2026 the FFmpeg developers.
 
-## FFmpeg 7.1.5
+## FFmpeg 7.1.6
 
-XRec 静态链接了 FFmpeg 的 `libavcodec`、`libavformat`、`libavfilter` 和 `libavutil`。上游版本为 [n7.1.5](https://github.com/FFmpeg/FFmpeg/tree/n7.1.5)，提交为 `3a0867c2bfda4a4d4309ca1a8cbdc6175e67f587`。此构建未启用 GPL 或 nonfree 组件。
+XRec 静态链接了 FFmpeg 的 `libavcodec`、`libavformat`、`libavfilter` 和 `libavutil`。上游版本为 [n7.1.6](https://github.com/FFmpeg/FFmpeg/tree/n7.1.6)，提交为 `bfc1195a2bc9b3d88cd4d1fddfb23193a6ef08ee`。此构建未启用 GPL 或 nonfree 组件。
 
 XRec 应用的 Commons Clause 销售限制不适用于 FFmpeg、下列三份补丁或编译 FFmpeg 的 [批处理脚本](tools/build_ffmpeg.bat)和 [Bash 脚本](tools/build_ffmpeg.sh)。它们采用 [LGPL 2.1](LICENSES/LGPL-2.1.txt) 或更高版本。你可以为自己使用而修改组合后的程序，将 XRec 与修改后的 FFmpeg 重新链接，并为调试这些修改进行逆向工程。
 
