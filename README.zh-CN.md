@@ -2,27 +2,32 @@
 
 <h1 align="center">XRec</h1>
 
-<p align="center"><strong>录 GIF、录带声音的 MP4、截图标注，也能直接在屏幕上画白板。</strong><br>
-Windows 10 及以上 · x64 · 单文件约 2.43 MiB · 九种界面语言</p>
+<p align="center"><strong>边录屏，边圈出关键一步。录完就能把 GIF 粘进聊天框。</strong><br>
+录 MP4 时可同时收录麦克风和系统声音。也支持截图、标注和贴图。<br>
+Windows 10 及以上 · x64 · 单文件约 2.43 MiB · 免费 · 免安装 · 九种语言</p>
 
 <p align="center">
-  <a href="README.md">English</a> ·
-  <a href="#下载">下载</a> ·
-  <a href="docs/guide.zh-CN.md">完整使用指南</a> ·
-  <a href="#从源码构建">构建</a> ·
-  <a href="#参与项目">参与项目</a> ·
-  <a href="#软件许可">软件许可</a>
+  <strong><a href="https://github.com/buff-m/XRec/releases/latest/download/XRec.exe">下载 XRec.exe</a></strong> ·
+  <a href="https://github.com/buff-m/XRec/releases/latest">最新版本说明</a> ·
+  <a href="https://github.com/buff-m/XRec/releases/latest/download/SHA256SUMS.txt">SHA-256 校验值</a> ·
+  <a href="README.md">English</a>
 </p>
 
-![XRec 截图标注演示。框选统计图，圈出增长率，用箭头标出周五的峰值。](docs/images/demo.gif)
+![用 XRec 框选录制区域，边录边用透明白板圈出重点，松开 Ctrl 后点击月亮按钮切换夜间模式，最后复制 GIF 并粘贴到聊天框。](docs/images/demo-zh.gif)
 
-按 `Alt+F1` 定格屏幕，拖出选区，就能像上图一样圈重点、画箭头。标好后按 `Enter` 复制，按 `Ctrl+S` 存成 PNG，或按 `Ctrl+T` 贴在其他窗口上方。
+1. 按 `Ctrl+Alt+B` 打开透明白板，选画笔。再按 `Ctrl+Alt+G` 框选区域，点 **▶** 开始录制。
+2. 按住 `Ctrl` 拖动鼠标圈出重点，松开就能继续操作。图中点一下月亮按钮，就切到了夜间模式。
+3. 点「结束」，再按 `Ctrl+Alt+B` 收起白板。在预览里点「复制」，到支持粘贴文件的聊天框按 `Ctrl+V`。
+
+*上图为模拟演示，三秒倒计时已加速。*
+
+[下载说明](#下载) · [完整使用指南](docs/guide.zh-CN.md) · [从源码构建](#从源码构建) · [参与项目](#参与项目) · [软件许可](#软件许可)
 
 ## 下载
 
-你可以从 **GitHub** 免费下载 XRec，使用全部功能。我们也计划在 **Microsoft Store** 上架功能完全相同的 XRec。届时，你可以选择在商店一次性购买，享受自动更新，同时支持项目持续开发。无需订阅，后续更新不另收费。
+[下载最新版 XRec.exe](https://github.com/buff-m/XRec/releases/latest/download/XRec.exe)，双击即可使用全部功能，无需另装编解码器。
 
-在仓库的 **Releases** 中打开已发布的版本，从 **Assets** 下载 **XRec.exe**，双击即可运行。编解码器已内置。可在下载目录用 PowerShell 运行 `Get-FileHash .\XRec.exe -Algorithm SHA256`，将结果与 `SHA256SUMS.txt` 中的对应条目核对。若还没有发布版本，可以[从源码构建](#从源码构建)。
+**v1.0.0 未做代码签名。** 运行前，可在下载目录用 PowerShell 执行 `Get-FileHash .\XRec.exe -Algorithm SHA256`，将结果与 [SHA256SUMS.txt](https://github.com/buff-m/XRec/releases/latest/download/SHA256SUMS.txt) 中的 `XRec.exe` 一行核对。若下载的是旧版本，请用[对应版本](https://github.com/buff-m/XRec/releases)的校验文件。
 
 - **系统要求**　Windows 10 及以上，x64。Windows 10 2004 及以上支持在录制时排除录制控件。Windows N 版录 MP4 需要「媒体功能包」。
 - **文件位置**　录制文件默认保存在「图片\XRec」，可在「通用」页更改。临时文件、日志和剪贴板的使用见[隐私说明](PRIVACY.md#隐私说明)。
@@ -49,7 +54,9 @@ Windows 10 及以上 · x64 · 单文件约 2.43 MiB · 九种界面语言</p>
 
 升级后会保留已保存的热键。要改用截图、贴图或暂停的新默认组合，请在「通用」页点对应行的「更改…」，按下相应的组合键，再点「保存」。热键被占用时，以界面实际显示的组合为准。
 
-打开白板后，按住 `Ctrl` 拖动就能画，松开即可操作下面的窗口。录教程时，还可以在「通用」页开启点击高亮、放大指针或显示按键。
+**[截图标注](https://github.com/buff-m/XRec/blob/v1.0.0/docs/images/demo.gif)和贴图**　按 `Alt+F1` 定格屏幕，拖出选区，圈重点、画箭头。标好后按 `Enter` 复制，按 `Ctrl+S` 存成 PNG，或按 `Ctrl+T` 贴在其他窗口上方。
+
+**录制教程**　白板笔迹会出现在录制文件里，白板工具条不会。还可以在「通用」页开启点击高亮、放大指针或显示按键。
 
 关掉主窗口后，XRec 会留在系统托盘中。右键点击托盘图标，选择「关于 XRec」可查看版本，选择「退出」可完全退出。打开「关于 XRec」或「软件许可」后也能按截图热键，单击选中当前对话框，或拖框截取局部。
 
@@ -77,7 +84,9 @@ Windows 10 及以上 · x64 · 单文件约 2.43 MiB · 九种界面语言</p>
 
 ## 参与项目
 
-XRec 由作者独立开发和维护。欢迎通过 **GitHub Issues** 反馈问题、提出功能建议或分享使用体验。如何选择表单和提供复现信息，请看 [Issue 反馈指南](CONTRIBUTING.md#简体中文)。发现安全漏洞时，请按照[安全问题报告指南](SECURITY.md#安全问题报告)私下反馈。
+XRec 由作者独立开发和维护。欢迎通过 [GitHub Issues](https://github.com/buff-m/XRec/issues/new/choose) 反馈问题、提出功能建议或分享使用体验。如何选择表单和提供复现信息，请看 [Issue 反馈指南](CONTRIBUTING.md#简体中文)。发现安全漏洞时，请按照[安全问题报告指南](SECURITY.md#安全问题报告)私下反馈。
+
+GitHub 版的全部功能都可免费使用。我们计划在 Microsoft Store 提供功能相同的版本，方便希望支持项目的用户一次性购买并享受自动更新，无需订阅或另付更新费。
 
 官方仓库目前不接受外部代码贡献或拉取请求（Pull Request）。你可以在遵守[项目许可证](LICENSE)的前提下下载、学习和修改源码，也可以在克隆仓库后用 `git pull` 获取更新。
 

@@ -2,27 +2,32 @@
 
 <h1 align="center">XRec</h1>
 
-<p align="center"><strong>Record a GIF or MP4, mark up a screenshot, or draw over your desktop.</strong><br>
-Windows 10+ · x64 · One 2.43 MiB executable · Nine languages</p>
+<p align="center"><strong>Draw on your screen while recording, then paste the GIF straight into chat.</strong><br>
+Record an MP4 with system audio and your microphone, or capture, annotate and pin screenshots.<br>
+Windows 10+ · x64 · Free · Single 2.43 MiB executable · No installation required · Nine languages</p>
 
 <p align="center">
-  <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="#download">Download</a> ·
-  <a href="#record-your-screen">Quick start</a> ·
-  <a href="#build-from-source">Build</a> ·
-  <a href="#feedback">Feedback</a> ·
-  <a href="#license">License</a>
+  <strong><a href="https://github.com/buff-m/XRec/releases/latest/download/XRec.exe">Download XRec.exe</a></strong> ·
+  <a href="https://github.com/buff-m/XRec/releases/latest">Latest release</a> ·
+  <a href="https://github.com/buff-m/XRec/releases/latest/download/SHA256SUMS.txt">SHA-256 checksums</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-![XRec screenshot demo with a sample chart. The growth rate is circled and an arrow points to the peak on Friday.](docs/images/demo.gif)
+![Select a recording area in XRec, circle the moon button with the whiteboard, release Ctrl and click to switch to night mode, then copy the GIF and paste it into chat.](docs/images/demo.gif)
 
-Press `Alt+F1` to freeze the screen. Drag a box, draw on it, then press `Enter` to copy, `Ctrl+S` to save a PNG or `Ctrl+T` to pin it above other windows.
+1. Press `Ctrl+Alt+B` to open the transparent whiteboard and select the pen. Press `Ctrl+Alt+G`, drag to select an area and click **▶**.
+2. Hold `Ctrl` and drag to circle a control. Release `Ctrl` to click it. In the demo, clicking the moon turns on night mode.
+3. Click **Stop** and press `Ctrl+Alt+B` to close the whiteboard. Choose **Copy** in the preview, then press `Ctrl+V` in a chat that accepts pasted files.
+
+*This simulation shortens the three-second countdown.*
+
+[Download details](#download) · [Quick start](#record-your-screen) · [Build from source](#build-from-source) · [Feedback](#feedback) · [License](#license)
 
 ## Download
 
-You can download XRec for free from **GitHub** and use every feature. We also plan to offer XRec on the **Microsoft Store** with the same features. A one-time purchase there will support ongoing development and include automatic updates at no extra cost. No subscription is required.
+[Download the latest XRec.exe](https://github.com/buff-m/XRec/releases/latest/download/XRec.exe) and double-click it to use all features. The codecs are bundled.
 
-Open **Releases** in this repository. For a published build, download **XRec.exe** under **Assets** and run it directly. The codecs are bundled. To check the download, compare the output of `Get-FileHash .\XRec.exe -Algorithm SHA256` in PowerShell with the entry in `SHA256SUMS.txt`. If no build is listed yet, [build from source](#build-from-source).
+**Version 1.0.0 is unsigned.** To check your download before running XRec, open PowerShell in the download folder and run `Get-FileHash .\XRec.exe -Algorithm SHA256`. Compare the result with the `XRec.exe` entry in [SHA256SUMS.txt](https://github.com/buff-m/XRec/releases/latest/download/SHA256SUMS.txt). For older builds, use the checksum file from the [matching release](https://github.com/buff-m/XRec/releases).
 
 - **Windows 10 or later, x64.** Windows 10 version 2004 or later can keep the recording controls out of the capture. Windows N editions need the Media Feature Pack to record MP4.
 - **Local files.** XRec saves recordings to `Pictures\XRec` by default. Change the folder under **General**. See [Privacy](PRIVACY.md) for details about recordings, temporary files and logs.
@@ -49,7 +54,9 @@ Open **Releases** in this repository. For a published build, download **XRec.exe
 
 Upgrading keeps your saved shortcuts. To switch to the new defaults for screenshots, pinning or pausing, open **General**, click **Change…** next to each action, press the combination above and click **Save**. If a shortcut is taken, check the active combination in XRec.
 
-Hold `Ctrl` and drag to draw on the whiteboard. Release it to interact with the windows underneath. For tutorials, **General** also lets you highlight clicks, enlarge the pointer and show keyboard shortcuts in a recording.
+**[Annotate a screenshot](https://github.com/buff-m/XRec/blob/v1.0.0/docs/images/demo.gif)**  Press `Alt+F1` to freeze the screen. Drag a box, circle a detail or draw an arrow. Press `Enter` to copy, `Ctrl+S` to save a PNG or `Ctrl+T` to pin it above other windows.
+
+**Record a tutorial**  The recording includes your drawings and hides the whiteboard toolbar. Under **General**, you can also highlight clicks, enlarge the pointer and show keyboard shortcuts in the recording.
 
 Closing the main window keeps XRec in the system tray. Right-click the tray icon and choose **About XRec** to check your version or **Exit** to quit. To capture **About XRec** or **Licenses**, press the screenshot shortcut and click the open dialog or drag a box.
 
@@ -75,7 +82,9 @@ The last step opens test windows, captures the screen and plays test sounds. Sav
 
 ## Feedback
 
-XRec is developed and maintained by its author. Use **GitHub Issues** to report bugs, suggest features or share your experience. The [feedback guide](CONTRIBUTING.md) explains which form to use and what to include. For security vulnerabilities, follow the [private reporting instructions](SECURITY.md).
+XRec is developed and maintained by its author. Use [GitHub Issues](https://github.com/buff-m/XRec/issues/new/choose) to report bugs, suggest features or share your experience. The [feedback guide](CONTRIBUTING.md) explains which form to use and what to include. For security vulnerabilities, follow the [private reporting instructions](SECURITY.md).
+
+All features are free on GitHub. We plan to offer the same features on the Microsoft Store for people who want to support development. A one-time purchase will include automatic updates with no subscription or extra fees.
 
 The project does not currently accept external code contributions or pull requests. You can download, study and modify the source under the [project license](LICENSE). If you clone the repository, you can use `git pull` to get updates.
 
