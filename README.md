@@ -13,15 +13,43 @@ Windows 10+ · x64 · Free · Single 2.43 MiB executable · No installation requ
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
+<p align="center">
+  <a href="#record-a-gif">Record a GIF</a> ·
+  <a href="#gif-output">GIF output</a> ·
+  <a href="#annotate-a-screenshot">Annotate a screenshot</a> ·
+  <a href="#pin-a-screenshot">Pin a screenshot</a> ·
+  <a href="#record-your-screen">Record an MP4</a>
+</p>
+
+## Record a GIF
+
 ![Select a recording area in XRec, circle the moon button with the whiteboard, release Ctrl and click to switch to night mode, then copy the GIF and paste it into chat.](docs/images/demo.gif)
 
 1. Press `Ctrl+Alt+B` to open the transparent whiteboard and select the pen. Press `Ctrl+Alt+G`, drag to select an area and click **▶**.
 2. Hold `Ctrl` and drag to circle a control. Release `Ctrl` to click it. In the demo, clicking the moon turns on night mode.
 3. Click **Stop** and press `Ctrl+Alt+B` to close the whiteboard. Choose **Copy** in the preview, then press `Ctrl+V` in a chat that accepts pasted files.
 
-*This simulation shortens the three-second countdown.*
+*The demos on this page simulate the steps and speed up the three-second recording countdown.*
 
-[Download details](#download) · [Quick start](#record-your-screen) · [Build from source](#build-from-source) · [Feedback](#feedback) · [License](#license)
+### GIF output
+
+The red circle and the click appear in the GIF. The recording controls and whiteboard toolbar stay out of the frame. XRec’s GIF encoder produced this 5.25-second silent loop (736 × 300 pixels, 119.5 KiB).
+
+<p align="center"><img src="docs/images/gif-result.gif" width="736" alt="The lighthouse switches from day to night when the pointer clicks the moon button circled in red. Only the selected region appears."></p>
+
+## Annotate a screenshot
+
+Press `Alt+F1` to freeze the screen and drag to select the chart. Circle the growth rate and draw an arrow to Friday’s peak. Press `Enter` to copy the screenshot or `Ctrl+S` to save a PNG.
+
+![Select a chart of site visits, circle the 24.8% increase, point to Friday’s peak and save the annotated screenshot as a PNG.](docs/images/shot.gif)
+
+## Pin a screenshot
+
+Press `Alt+F1` to select the palette, then `Ctrl+T` to pin it in place. It stays on top when you switch to the editor. Drag it away from the input field and scroll to zoom in. When you’re done, click the pinned image and press `Esc` to close it.
+
+![Pin a palette over an illustration editor, move it, zoom in and type #E55440 to turn the lighthouse red.](docs/images/pin.gif)
+
+[Download details](#download) · [Keyboard shortcuts](#keyboard-shortcuts) · [Build from source](#build-from-source) · [Feedback](#feedback) · [License](#license)
 
 ## Download
 
@@ -53,8 +81,6 @@ Windows 10+ · x64 · Free · Single 2.43 MiB executable · No installation requ
 | `Ctrl+Alt+B` | Toggle the transparent whiteboard |
 
 Upgrading keeps your saved shortcuts. To switch to the new defaults for screenshots, pinning or pausing, open **General**, click **Change…** next to each action, press the combination above and click **Save**. If a shortcut is taken, check the active combination in XRec.
-
-**[Annotate a screenshot](https://github.com/buff-m/XRec/blob/v1.0.0/docs/images/demo.gif)**  Press `Alt+F1` to freeze the screen. Drag a box, circle a detail or draw an arrow. Press `Enter` to copy, `Ctrl+S` to save a PNG or `Ctrl+T` to pin it above other windows.
 
 **Record a tutorial**  The recording includes your drawings and hides the whiteboard toolbar. Under **General**, you can also highlight clicks, enlarge the pointer and show keyboard shortcuts in the recording.
 
